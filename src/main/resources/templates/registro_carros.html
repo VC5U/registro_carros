@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Carros</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+    <h1>Registro de Carros 🚗</h1>
+
+    <form th:action="@{/carros/guardar}" th:object="${nuevoCarro}" method="post">
+        <input type="hidden" th:field="*{id}">
+        <input type="text" th:field="*{nombre}" placeholder="Nombre" required>
+        <input type="text" th:field="*{marca}" placeholder="Marca" required>
+        <input type="text" th:field="*{modelo}" placeholder="Modelo" required>
+        <input type="number" th:field="*{precio}" placeholder="Precio" step="0.01" required>
+        <input type="number" th:field="*{anio}" placeholder="Año" required>
+        <button type="submit">Guardar</button>
+    </form>
+
+    <h2>Lista de Carros</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Marca</th>
+            <th>Modelo</th>
+            <th>Precio</th>
+            <th>Año</th>
+            <th>Acciones</th>
+        </tr>
+        <tr th:each="carro : ${listaCarros}">
+            <td th:text="${carro.id}"></td>
+            <td th:text="${carro.nombre}"></td>
+            <td th:text="${carro.marca}"></td>
+            <td th:text="${carro.modelo}"></td>
+            <td th:text="${carro.precio}"></td>
+            <td th:text="${carro.anio}"></td>
+            <td>
+                <a th:href="@{'/carros/editar/' + ${carro.id}}">Editar</a>
+                <a th:href="@{'/carros/eliminar/' + ${carro.id}}" onclick="return confirm('¿Eliminar carro?')">Eliminar</a>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
